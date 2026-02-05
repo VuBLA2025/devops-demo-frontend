@@ -33,7 +33,7 @@ export default function MailTempPage() {
                 setSelectedDomainId(data.domains[0].id.toString());
             }
         } catch (err) {
-            console.error('Failed to load domains', err);
+            // silent error
         } finally {
             setInitLoading(false);
         }
@@ -62,7 +62,6 @@ export default function MailTempPage() {
             // Automatically start checking mail
             checkMail(newSession.token);
         } catch (err) {
-            console.error(err);
             alert('Failed to create email session');
         } finally {
             setLoading(false);
@@ -75,7 +74,7 @@ export default function MailTempPage() {
             const data = await MailTempService.checkMail(token);
             setMessages(data.messages || []);
         } catch (err) {
-            console.error('Check mail error', err);
+            // silent error
         } finally {
             setCheckingInfo(false);
         }
@@ -99,7 +98,6 @@ export default function MailTempPage() {
             const data = await MailTempService.readMail(session.token, id);
             setSelectedMessage(data);
         } catch (err) {
-            console.error(err);
             alert('Failed to read email');
         } finally {
             setLoading(false);
@@ -117,7 +115,6 @@ export default function MailTempPage() {
         try {
             await MailTempService.deleteMail(session.token, id);
         } catch (err) {
-            console.error(err);
             alert('Failed to delete email');
             // Revert if needed, but for temp mail simple is often fine
             checkMail(session.token);
@@ -130,7 +127,7 @@ export default function MailTempPage() {
                 setCopied(true);
                 setTimeout(() => setCopied(false), 2000);
             }).catch(err => {
-                console.error('Failed to copy: ', err);
+                // silent error
             });
         } else {
             // Fallback
@@ -145,7 +142,7 @@ export default function MailTempPage() {
                 setCopied(true);
                 setTimeout(() => setCopied(false), 2000);
             } catch (err) {
-                console.error('Fallback: Oops, unable to copy', err);
+                // silent error
             }
             document.body.removeChild(textArea);
         }
